@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="CSSfile_APP.css">
+    <title>Food Saver Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="top-img"></div>
+
+<h1>🍽️ Food Saver Pro</h1>
+<p id="notification"></p>
+
+<!-- HOME -->
+<div id="home">
+    <button class="btn" onclick="chooseRole('hotel')">Donate Food</button>
+    <button class="btn" onclick="chooseRole('ngo')">I am NGO</button>
+</div>
+
+<!-- HOTEL FORM -->
+<div id="hotelForm" class="card">
+    <h3>Hotel Register</h3>
+    <input id="hname" placeholder="Name">
+    <input id="hotelname" placeholder="Hotel Name">
+    <input id="hmobile" placeholder="Phone">
+    <input id="hemail" placeholder="Email">
+    <input id="hpass" type="password" placeholder="Password">
+    <button onclick="getLocation()">📍 Get Location</button>
+    <p id="loc"></p>
+    <div id="map"></div>
+    <button onclick="register('hotel')">Create Account</button>
+</div>
+
+<!-- NGO FORM -->
+<div id="ngoForm" class="card">
+    <h3>NGO Register</h3>
+    <input id="ngoname" placeholder="NGO Name">
+    <input id="ngoaddress" placeholder="Location">
+    <input id="volunteer" placeholder="Volunteers">
+    <input id="ngopass" type="password" placeholder="Password">
+    <button onclick="register('ngo')">Create Account</button>
+</div>
+
+<!-- HOTEL DASH -->
+<div id="hotelDash" class="card">
+    <h3>Upload Food</h3>
+    <input id="food" placeholder="Food Type">
+    <input id="qty" placeholder="Quantity (kg/plates)">
+    <input id="time" placeholder="Time">
+    <button onclick="uploadFood()">Submit</button>
+</div>
+
+<!-- NGO DASH -->
+<div id="ngoDash" class="card">
+    <h3>Available Food</h3>
+    <div id="foodList"></div>
+</div>
+
+<div class="bottom-img"></div>
+
+<script src="script.js"></script>
+
+<!-- GOOGLE MAP -->
+<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY"></script>
+
+<script src="JSfile_APP.js"></script>
+
+</body>
+</html>
+

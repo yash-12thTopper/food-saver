@@ -1,0 +1,158 @@
+let userRole = localStorage.getItem("role");
+
+if(userRole){
+    document.getElementById("home").style.display="none";
+    if(userRole==="hotel"){
+        hotelDash.style.display="block";
+    }else{
+        ngoDash.style.display="block";
+        loadFood();
+    }
+}
+
+function chooseRole(role){
+    localStorage.setItem("role",role);
+    home.style.display="none";
+
+    if(role==="hotel"){
+        hotelForm.style.display="block";
+    }else{
+        ngoForm.style.display="block";
+    }
+}
+
+// 🔴 VALIDATION FUNCTION
+function validate(inputs){
+    let valid = true;
+
+    inputs.forEach(input=>{
+        if(input.value.trim()===""){
+            input.style.border="2px solid red";
+            valid=false;
+        }else{
+            input.style.border="1px solid #ccc";
+        }
+    });
+
+    if(!valid){
+        alert("⚠️ Please fill all fields!");
+    }
+
+    return valid;
+}
+
+// REGISTER
+function register(role){
+
+    if(role==="hotel"){
+        let inputs = [
+            hname, hotelname, hmobile, hemail, hpass
+        ];
+
+        if(!validate(inputs)) return;
+
+        if(!localStorage.getItem("location")){
+            alert("📍 Please select location!");
+            return;
+        }
+
+        hotelForm.style.display="none";
+        hotelDash.style.display="block";
+
+    }else{
+
+        let inputs = [
+            ngoname, ngoaddress, volunteer, ngopass
+        ];
+
+        if(!validate(inputs)) return;
+
+        ngoForm.style.display="none";
+        ngoDash.style.display="block";
+        loadFood();
+    }
+
+    alert(role + " account created!");
+}
+
+// LOCATION + MAP
+function getLocation(){
+    navigator.geolocation.getCurrentPosition(function(pos){
+        let lat = pos.coords.latitude;
+        let lng = pos.coords.longitude;
+
+        loc.innerText = lat + "," + lng;
+        localStorage.setItem("location", lat+","+lng);
+
+        let map = new google.maps.Map(document.getElementById("map"), {
+            center: {lat: lat, lng: lng},
+            zoom: 15
+        });
+
+        new google.maps.Marker({
+            position: {lat: lat, lng: lng},
+            map: map
+        });
+    });
+}
+
+// UPLOAD FOOD
+function uploadFood(){
+
+    let inputs = [food, qty, time];
+
+    if(!validate(inputs)) return;
+
+    let data = {
+        food: food.value,
+        qty: qty.value,
+        time: time.value,
+        location: localStorage.getItem("location"),
+        status: "Pending"
+    };
+
+    let foods = JSON.parse(localStorage.getItem("foods")) || [];
+    foods.push(data);
+    localStorage.setItem("foods", JSON.stringify(foods));
+
+    notification.innerText="🔔 New Food Uploaded!";
+
+    alert("✅ Food Uploaded Successfully!");
+}
+
+// LOAD FOOD
+function loadFood(){
+    let foods = JSON.parse(localStorage.getItem("foods")) || [];
+    let html="";
+
+    foods.forEach((f,i)=>{
+        html+=`
+        <div class="food-box">
+        🍽️ ${f.food}<br>
+        Qty: ${f.qty}<br>
+        Time: ${f.time}<br>
+        📍 ${f.location}<br>
+        Status: ${f.status}<br>
+        <button onclick="accept(${i})">Accept</button>
+        <button onclick="reject(${i})">Reject</button>
+        </div>`;
+    });
+
+    foodList.innerHTML=html;
+}
+
+// ACCEPT
+function accept(i){
+    let foods = JSON.parse(localStorage.getItem("foods"));
+    foods[i].status="Accepted";
+    localStorage.setItem("foods", JSON.stringify(foods));
+    loadFood();
+}
+
+// REJECT
+function reject(i){
+    let foods = JSON.parse(localStorage.getItem("foods"));
+    foods[i].status="Rejected → Sent to other NGO";
+    localStorage.setItem("foods", JSON.stringify(foods));
+    loadFood();
+}
