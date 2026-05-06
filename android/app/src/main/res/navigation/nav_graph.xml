@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/roleSelectionFragment">
+
+    <fragment
+        android:id="@+id/roleSelectionFragment"
+        android:name="com.foodsaver.app.ui.role.RoleSelectionFragment"
+        android:label="@string/app_name">
+        <action
+            android:id="@+id/action_roleSelectionFragment_to_registerFragment"
+            app:destination="@id/registerFragment" />
+        <action
+            android:id="@+id/action_roleSelectionFragment_to_loginFragment"
+            app:destination="@id/loginFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.foodsaver.app.ui.register.RegisterFragment"
+        android:label="Create Account">
+        <argument
+            android:name="role"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_registerFragment_to_loginFragment"
+            app:destination="@id/loginFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.foodsaver.app.ui.login.LoginFragment"
+        android:label="Log In">
+        <action
+            android:id="@+id/action_loginFragment_to_hotelDashboardFragment"
+            app:destination="@id/hotelDashboardFragment" />
+        <action
+            android:id="@+id/action_loginFragment_to_ngoDashboardFragment"
+            app:destination="@id/ngoDashboardFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/hotelDashboardFragment"
+        android:name="com.foodsaver.app.ui.hotel.HotelDashboardFragment"
+        android:label="Post Food">
+        <action
+            android:id="@+id/action_hotelDashboardFragment_to_roleSelectionFragment"
+            app:destination="@id/roleSelectionFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/ngoDashboardFragment"
+        android:name="com.foodsaver.app.ui.ngo.NgoDashboardFragment"
+        android:label="Available Food">
+        <action
+            android:id="@+id/action_ngoDashboardFragment_to_roleSelectionFragment"
+            app:destination="@id/roleSelectionFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+</navigation>
