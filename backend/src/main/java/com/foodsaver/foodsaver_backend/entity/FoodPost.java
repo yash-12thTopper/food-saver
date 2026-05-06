@@ -1,5 +1,6 @@
 package com.foodsaver.foodsaver_backend.entity;
 
+import com.foodsaver.foodsaver_backend.model.FoodStatus;
 import jakarta.persistence.*;
 
 @Entity
@@ -14,7 +15,8 @@ public class FoodPost {
     private String foodDescription;
     private String quantity;
     private String pickupDeadline;
-    private String status;
+    @Enumerated(EnumType.STRING)
+    private FoodStatus status;
 
     private Long donorId;
 
@@ -35,8 +37,8 @@ public class FoodPost {
     public String getPickupDeadline() { return pickupDeadline; }
     public void setPickupDeadline(String pickupDeadline) { this.pickupDeadline = pickupDeadline; }
 
-    public String getStatus() { return status; }
-    public void setStatus(String status) { this.status = status; }
+    public FoodStatus getStatus() { return status; }
+    public void setStatus(FoodStatus status) { this.status = status; }
 
     public Long getDonorId() { return donorId; }
     public void setDonorId(Long donorId) { this.donorId = donorId; }

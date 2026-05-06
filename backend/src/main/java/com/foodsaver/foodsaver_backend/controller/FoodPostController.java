@@ -1,49 +1,47 @@
 package com.foodsaver.foodsaver_backend.controller;
 
 import com.foodsaver.foodsaver_backend.entity.FoodPost;
-import com.foodsaver.foodsaver_backend.repository.FoodPostRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
+import com.foodsaver.foodsaver_backend.service.FoodPostService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/food")
+@CrossOrigin(origins = "*")
 public class FoodPostController {
 
-    @Autowired
-    private FoodPostRepository foodPostRepository;
+    private final FoodPostService foodPostService;
 
-    // Add food post
-    @PostMapping("/add")
-    public FoodPost addFood(@RequestBody FoodPost foodPost) {
-        if(foodPost.getStatus() == null){
-            foodPost.setStatus("AVAILABLE");   // 🔥 REQUIRED
-        }
-
-        return foodPostRepository.save(foodPost);
+    public FoodPostController(FoodPostService foodPostService) {
+        this.foodPostService = foodPostService;
     }
 
- 
+    @PostMapping("/add")
+    public FoodPost addFood(@RequestBody FoodPost foodPost) {
+        return foodPostService.addPost(foodPost);
+    }
 
-    // Get all food posts
     @GetMapping("/all")
     public Iterable<FoodPost> getAllFood() {
-        return foodPostRepository.findAll();
+        return foodPostService.getAllPosts();
     }
 
     @GetMapping("/available")
     public Iterable<FoodPost> getAvailableFood() {
-        return foodPostRepository.findByStatus("AVAILABLE");
+        return foodPostService.getAvailablePosts();
     }
 
     @PutMapping("/accept/{id}")
-    public FoodPost acceptFood(@PathVariable Long id) {
-    FoodPost food = foodPostRepository.findById(id).orElse(null);
-
-    if (food != null) {
-        food.setStatus("PICKED");
-        return foodPostRepository.save(food);
-    }
-
-    return null;
+    public ResponseEntity<FoodPost> acceptFood(@PathVariable Long id) {
+        return foodPostService.acceptPost(id)
+            .map(ResponseEntity::ok)
+            .orElseGet(() -> ResponseEntity.notFound().build());
     }
 }

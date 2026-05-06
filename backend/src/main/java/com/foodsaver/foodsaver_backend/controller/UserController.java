@@ -1,53 +1,56 @@
 package com.foodsaver.foodsaver_backend.controller;
 
 import com.foodsaver.foodsaver_backend.entity.User;
-import com.foodsaver.foodsaver_backend.repository.UserRepository;
+import com.foodsaver.foodsaver_backend.exception.DuplicatePhoneException;
+import com.foodsaver.foodsaver_backend.service.UserService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.HashMap;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
-
 import java.util.Map;
 
 @RestController
 @RequestMapping("/users")
-@CrossOrigin(origins = "*")   // 🔥 IMPORTANT for mobile app
+@CrossOrigin(origins = "*")
 public class UserController {
 
-    @Autowired
-    private UserRepository userRepository;
+    private final UserService userService;
 
-    // ---------------- REGISTER ----------------
-    @PostMapping("/register")
-    public User registerUser(@RequestBody User user) {
-        return userRepository.save(user);
+    public UserController(UserService userService) {
+        this.userService = userService;
     }
 
-    // ---------------- LOGIN ----------------
+    @PostMapping("/register")
+    public ResponseEntity<?> registerUser(@RequestBody User user) {
+        try {
+            return ResponseEntity.ok(userService.register(user));
+        } catch (DuplicatePhoneException exception) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(exception.getMessage());
+        }
+    }
+
     @PostMapping("/login")
     public Map<String, Object> loginUser(@RequestBody User user) {
-
         Map<String, Object> response = new HashMap<>();
 
-        User existingUser = userRepository.findByPhone(user.getPhone());
-
-        if (existingUser != null && existingUser.getPassword().equals(user.getPassword())) {
-
-            response.put("status", "Success");
-            response.put("userId", existingUser.getId());
-            response.put("role", existingUser.getRole());
-
-        } else {
-            response.put("status", "Failed");
-        }
+        userService.login(user.getPhone(), user.getPassword())
+            .ifPresentOrElse(existingUser -> {
+                response.put("status", "success");
+                response.put("userId", existingUser.getId());
+                response.put("role", existingUser.getRole());
+            }, () -> response.put("status", "failed"));
 
         return response;
     }
 
-    // ---------------- GET ALL USERS ----------------
     @GetMapping("/all")
     public Iterable<User> getAllUsers() {
-        return userRepository.findAll();
+        return userService.findAll();
     }
 }

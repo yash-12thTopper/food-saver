@@ -1,72 +1,87 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <link rel="stylesheet" href="CSSfile_APP.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Food Saver Pro</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
+    <header class="app-header">
+        <div>
+            <p class="eyebrow">Community food rescue</p>
+            <h1>Food Saver Pro</h1>
+        </div>
+        <button id="logoutButton" class="btn btn-secondary" type="button">Logout</button>
+    </header>
 
-<div class="top-img"></div>
+    <main class="app-shell">
+        <p id="notification" class="notification" aria-live="polite"></p>
 
-<h1>🍽️ Food Saver Pro</h1>
-<p id="notification"></p>
+        <section id="home" class="hero">
+            <div>
+                <h2>Share surplus food with nearby NGOs</h2>
+                <p>Register as a donor or NGO to coordinate pickups quickly and clearly.</p>
+            </div>
+            <div class="action-grid">
+                <button class="btn" type="button" data-role-choice="hotel">Donate Food</button>
+                <button class="btn" type="button" data-role-choice="ngo">I am NGO</button>
+                <button class="btn btn-secondary" type="button" data-view-target="loginView">Login</button>
+            </div>
+        </section>
 
-<!-- HOME -->
-<div id="home">
-    <button class="btn" onclick="chooseRole('hotel')">Donate Food</button>
-    <button class="btn" onclick="chooseRole('ngo')">I am NGO</button>
-</div>
+        <form id="hotelForm" class="card">
+            <h3>Hotel Register</h3>
+            <input id="hname" name="name" placeholder="Contact name" autocomplete="name" required>
+            <input id="hotelname" name="address" placeholder="Hotel name or pickup address" required>
+            <input id="hmobile" name="phone" placeholder="Phone" autocomplete="tel" required>
+            <input id="hemail" name="email" type="email" placeholder="Email">
+            <input id="hpass" name="password" type="password" placeholder="Password" autocomplete="new-password" required>
+            <button id="hotelLocationButton" type="button">Get Location</button>
+            <p id="loc" class="helper-text"></p>
+            <div id="map"></div>
+            <button type="submit">Create Account</button>
+            <button class="link-button" type="button" data-view-target="loginView">Already registered? Login</button>
+        </form>
 
-<!-- HOTEL FORM -->
-<div id="hotelForm" class="card">
-    <h3>Hotel Register</h3>
-    <input id="hname" placeholder="Name">
-    <input id="hotelname" placeholder="Hotel Name">
-    <input id="hmobile" placeholder="Phone">
-    <input id="hemail" placeholder="Email">
-    <input id="hpass" type="password" placeholder="Password">
-    <button onclick="getLocation()">📍 Get Location</button>
-    <p id="loc"></p>
-    <div id="map"></div>
-    <button onclick="register('hotel')">Create Account</button>
-</div>
+        <form id="ngoForm" class="card">
+            <h3>NGO Register</h3>
+            <input id="ngoname" name="name" placeholder="NGO name" required>
+            <input id="ngoaddress" name="address" placeholder="Location" required>
+            <input id="volunteer" name="volunteers" placeholder="Volunteers">
+            <input id="ngophone" name="phone" placeholder="Phone" autocomplete="tel" required>
+            <input id="ngopass" name="password" type="password" placeholder="Password" autocomplete="new-password" required>
+            <button type="submit">Create Account</button>
+            <button class="link-button" type="button" data-view-target="loginView">Already registered? Login</button>
+        </form>
 
-<!-- NGO FORM -->
-<div id="ngoForm" class="card">
-    <h3>NGO Register</h3>
-    <input id="ngoname" placeholder="NGO Name">
-    <input id="ngoaddress" placeholder="Location">
-    <input id="volunteer" placeholder="Volunteers">
-    <input id="ngopass" type="password" placeholder="Password">
-    <button onclick="register('ngo')">Create Account</button>
-</div>
+        <form id="loginView" class="card">
+            <h3>Login</h3>
+            <input id="loginPhone" name="phone" placeholder="Phone" autocomplete="tel" required>
+            <input id="loginPassword" name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+            <button type="submit">Login</button>
+        </form>
 
-<!-- HOTEL DASH -->
-<div id="hotelDash" class="card">
-    <h3>Upload Food</h3>
-    <input id="food" placeholder="Food Type">
-    <input id="qty" placeholder="Quantity (kg/plates)">
-    <input id="time" placeholder="Time">
-    <button onclick="uploadFood()">Submit</button>
-</div>
+        <form id="hotelDash" class="card">
+            <h3>Upload Food</h3>
+            <input id="food" name="foodType" placeholder="Food type" required>
+            <textarea id="foodDescription" name="foodDescription" placeholder="Food description" required></textarea>
+            <input id="qty" name="quantity" placeholder="Quantity (kg/plates)" required>
+            <input id="time" name="pickupDeadline" placeholder="Pickup deadline" required>
+            <button type="submit">Submit</button>
+        </form>
 
-<!-- NGO DASH -->
-<div id="ngoDash" class="card">
-    <h3>Available Food</h3>
-    <div id="foodList"></div>
-</div>
+        <section id="ngoDash" class="card">
+            <div class="section-heading">
+                <h3>Available Food</h3>
+                <button id="refreshFoodButton" class="btn btn-secondary" type="button">Refresh</button>
+            </div>
+            <div id="foodList"></div>
+        </section>
+    </main>
 
-<div class="bottom-img"></div>
-
-<script src="script.js"></script>
-
-<!-- GOOGLE MAP -->
-<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY"></script>
-
-<script src="JSfile_APP.js"></script>
-
+    <!-- TODO: Replace with actual Google Maps API key -->
+    <script src="js/app.js" defer></script>
 </body>
 </html>
-
